@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUCIFERA BEAUTY SALON | Obrve i Trepavice</title>
+
+    <style>
+        :root {
+            --bg: #f4efe9;
+            --card: #ffffff;
+            --accent: #b49a86;
+            --dark: #3a2f28;
+            --muted: #7a6f67;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: "Playfair Display", serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--card);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e3dbd3;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 22px;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            padding: 120px 20px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+                url("https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9") center/cover;
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #f1eae4;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            padding: 12px 32px;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            margin: 5px 0;
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        section h3 {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 300;
+            margin-bottom: 50px;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--card);
+            padding: 35px;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .service-card h4 {
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            overflow: hidden;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.08);
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: auto;
+            background: var(--card);
+            padding: 40px;
+            border-radius: 4px;
+        }
+
+        .booking-form input,
+        .booking-form select,
+        .booking-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        .booking-form button {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent);
+            border: none;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: #2a211b;
+            color: #bfb5ad;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h2 {
+                font-size: 32px;
+            }
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 4px;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .lightbox.show img {
+            transform: scale(1);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>LUCIFERA BEAUTY SALON</h1>
+    <nav>
+        <a href="#usluge">USLUGE</a>
+        <a href="#radovi">MOJI RADOVI</a>
+        <a href="#termin">ZAKAZIVANJE</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>OBRVE I TREPAVICE</h2>
+    <p>Prirodna lepota, precizno oblikovana</p>
+    <a href="#termin" class="btn">Zakaži Termin</a>
+</section>
+
+<section id="usluge">
+    <h3>USLUGE</h3>
+    <div class="services">
+        <div class="service-card">
+            <h4>BROW LIFT – LAMINACIJA OBRVA</h4>
+            <p>Podizanje i oblikovanje obrva za uredan, prirodan izgled.</p>
+        </div>
+        <div class="service-card">
+            <h4>LASH LIFT – LAMINACIJA TREPAVICA</h4>
+            <p>Uvijanje i podizanje trepavica bez ekstenzija.</p>
+        </div>
+        <div class="service-card">
+            <h4>BROW & LASH LIFT</h4>
+            <p>Kombinovani tretman za kompletan i njegovan izgled.</p>
+        </div>
+    </div>
+</section>
+
+<section id="radovi">
+    <h3>MOJI RADOVI</h3>
+    <div class="gallery">
+        <img src="slike/obrve1.jpg" alt="Rad 1">
+        <img src="slike/obrve2.jpg" alt="Rad 2">
+        <img src="slike/obrve3.jpg" alt="Rad 3">
+        <img src="slike/obrve4.jpg" alt="Rad 4">
+        <img src="slike/obrve5.jpg" alt="Rad 5">
+        <img src="slike/obrve6.jpg" alt="Rad 6">
+    </div>
+</section>
+
+<section id="termin">
+    <h3>ZAKAŽI TERMIN</h3>
+
+    <form class="booking-form" id="bookingForm">
+        <input type="text" placeholder="Ime i prezime" required>
+        <input type="email" placeholder="Email adresa">
+        <input type="tel" placeholder="Broj telefona" required>
+
+        <select required>
+            <option value="">Izaberi uslugu</option>
+            <option>Brow Lift</option>
+            <option>Lash Lift</option>
+            <option>Brow & Lash Lift</option>
+        </select>
+
+        <input type="date" required>
+        <textarea rows="4" placeholder="Napomena"></textarea>
+
+        <button type="button" id="whatsappBtn">Zakaži putem WhatsApp-a</button>
+        <button type="button" id="viberBtn">Zakaži putem Viber-a</button>
+        <button type="submit">Pošalji putem Email-a</button>
+    </form>
+
+    <p id="successMessage" style="display:none; text-align:center; margin-top:20px; color:#3a2f28; font-weight:500;">
+        Vaš zahtev za termin je uspešno poslat. Kontaktiraćemo Vas uskoro.
+    </p>
+</section>
+
+<footer>
+    © 2026 LUCIFERA BEAUTY STUDIO · Sva prava zadržana
+</footer>
+
+<div class="lightbox" id="lightbox">
+    <img src="" alt="Uvećana slika">
+</div>
+
+<script>
+    // LIGHTBOX
+    const images = document.querySelectorAll('.gallery img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+
+    images.forEach(img => {
+        img.addEventListener('click', () => {
+            lightboxImg.src = img.src;
+            lightbox.style.display = 'flex';
+            setTimeout(() => lightbox.classList.add('show'), 10);
+        });
+    });
+
+    lightbox.addEventListener('click', () => {
+        lightbox.classList.remove('show');
+        setTimeout(() => lightbox.style.display = 'none', 300);
+    });
+
+    // BOOKING BUTTONS
+    const bookingForm = document.getElementById('bookingForm');
+    const whatsappBtn = document.getElementById('whatsappBtn');
+    const viberBtn = document.getElementById('viberBtn');
+    const successMessage = document.getElementById('successMessage');
+
+    whatsappBtn.addEventListener('click', () => {
+        const inputs = bookingForm.querySelectorAll('input, select, textarea');
+        const message = `
+Zdravo! Želim da zakažem termin:
+
+Ime: ${inputs[0].value}
+Email: ${inputs[1].value}
+Telefon: ${inputs[2].value}
+Usluga: ${inputs[3].value}
+Datum: ${inputs[4].value}
+Napomena: ${inputs[5].value}`;
+        const whatsappNumber = "381601234567"; // ← UPISI SVOJ BROJ
+        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+        window.open(url, "_blank");
+    });
+
+    viberBtn.addEventListener('click', () => {
+        const inputs = bookingForm.querySelectorAll('input, select, textarea');
+        const message = `
+Zdravo! Želim da zakažem termin:
+
+Ime: ${inputs[0].value}
+Email: ${inputs[1].value}
+Telefon: ${inputs[2].value}
+Usluga: ${inputs[3].value}
+Datum: ${inputs[4].value}
+Napomena: ${inputs[5].value}`;
+        const viberNumber = "381601234567"; // ← UPISI SVOJ BROJ
+        const viberURL = `viber://chat?number=${viberNumber}&text=${encodeURIComponent(message)}`;
+        window.open(viberURL, "_blank");
+    });
+
+    // EMAIL via Formspree (fallback)
+    bookingForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const formData = new FormData(bookingForm);
+
+        fetch("https://formspree.io/f/yourformid", { // ← UPISI SVOJ FORM ID
+            method: "POST",
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        }).then(response => {
+            if(response.ok){
+                bookingForm.reset();
+                successMessage.style.display = 'block';
+            } else {
+                alert("Došlo je do greške. Molimo pokušajte kasnije.");
+            }
+        }).catch(() => alert("Došlo je do greške. Molimo pokušajte kasnije."));
+    });
+</script>
+
+</body>
+</html>
